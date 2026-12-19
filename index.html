@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Enchanted Games — a small indie studio with three games heading to Beta: Slingbound, Nibbling Season, and Bunfight (working title)." />
+<link rel="icon" href="data:," />
+<title>Enchanted Games — Three games heading to Beta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#14101f; --bg2:#1a1429; --panel:#211a36; --panel2:#2a2145;
+    --ink:#f6efdd; --muted:#bdb1d6; --faint:#8d80ad;
+    --ember:#ff8a3d; --gold:#ffc94d; --mint:#7fe3b1; --sky:#6fd3e7; --pink:#ff8fb2;
+    --line:rgba(246,239,221,.14);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Outfit",system-ui,sans-serif; font-size:17px; line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block}
+  .pixel{image-rendering:pixelated}
+  a{color:var(--sky)}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{line-height:1.12; margin:0}
+  .px{font-family:"Silkscreen",monospace; letter-spacing:.02em}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,16,31,.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; gap:18px; min-height:60px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:800; font-size:19px; padding:8px 0}
+  .brand .spark{width:26px;height:26px;flex:none}
+  .nav-links{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap}
+  .nav-links a{
+    color:var(--muted); text-decoration:none; font-weight:600; font-size:15px;
+    padding:9px 12px; border-radius:999px;
+  }
+  .nav-links a:hover{color:var(--ink); background:var(--panel)}
+  .nav-cta{
+    background:var(--ember); color:#241203 !important; font-weight:800 !important;
+  }
+  .nav-cta:hover{background:var(--gold) !important}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden}
+  .hero-bg{position:absolute; inset:0}
+  .hero-bg img{width:100%; height:100%; object-fit:cover; object-position:center 38%}
+  .hero-bg::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(20,16,31,.55) 0%, rgba(20,16,31,.25) 40%, rgba(20,16,31,.88) 82%, var(--bg) 100%);
+  }
+  .hero-in{position:relative; padding:88px 0 54px; text-align:center}
+  .hero .kicker{
+    display:inline-block; font-family:"Silkscreen",monospace; font-size:13px;
+    color:var(--gold); background:rgba(20,16,31,.72); border:1px solid rgba(255,201,77,.45);
+    padding:7px 14px; border-radius:999px; margin-bottom:22px;
+  }
+  .hero h1{font-size:clamp(38px,7vw,72px); font-weight:800; letter-spacing:-.01em; text-shadow:0 4px 30px rgba(0,0,0,.55)}
+  .hero h1 .hl{color:var(--gold)}
+  .hero p.lede{max-width:680px; margin:20px auto 0; font-size:clamp(17px,2.4vw,20px); color:#efe7d2; text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .hero-ctas{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:30px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; min-height:48px;
+    padding:12px 22px; border-radius:999px; border:0; cursor:pointer;
+    font-family:inherit; font-size:16px; font-weight:800; text-decoration:none;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-ember{background:var(--ember); color:#241203}
+  .btn-ember:hover{background:var(--gold)}
+  .btn-ghost{background:rgba(20,16,31,.66); color:var(--ink); border:1px solid rgba(246,239,221,.4)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .hero-note{margin-top:16px; font-size:14.5px; color:var(--muted)}
+  .hero-cap{position:relative; text-align:right; padding:0 20px 10px; font-size:12.5px; color:rgba(246,239,221,.55)}
+
+  /* ---------- lineup ---------- */
+  .lineup{padding:26px 0 8px}
+  .lineup-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .game-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; text-decoration:none; color:var(--ink); display:flex; flex-direction:column;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .game-card:hover{transform:translateY(-4px); border-color:rgba(246,239,221,.4)}
+  .game-card .thumb{aspect-ratio:16/9; overflow:hidden; background:#0d0a16}
+  .game-card .thumb img{width:100%; height:100%; object-fit:cover}
+  .game-card .body{padding:18px 20px 20px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .game-card h3{font-size:23px; font-weight:800}
+  .game-card p{margin:0; color:var(--muted); font-size:15.5px; flex:1}
+  .badge{
+    align-self:flex-start; font-family:"Silkscreen",monospace; font-size:11.5px;
+    padding:4px 10px; border-radius:999px; border:1px solid;
+  }
+  .badge-ember{color:var(--ember); border-color:rgba(255,138,61,.55); background:rgba(255,138,61,.1)}
+  .badge-mint{color:var(--mint); border-color:rgba(127,227,177,.5); background:rgba(127,227,177,.08)}
+  .badge-pink{color:var(--pink); border-color:rgba(255,143,178,.5); background:rgba(255,143,178,.08)}
+  .badge-sky{color:var(--sky); border-color:rgba(111,211,231,.5); background:rgba(111,211,231,.08)}
+  .card-go{font-weight:800; font-size:15px; color:var(--gold)}
+
+  /* ---------- game sections ---------- */
+  section.game{padding:76px 0 10px}
+  .game-head{max-width:760px}
+  .game-head h2{font-size:clamp(34px,5.4vw,54px); font-weight:800; margin:14px 0 12px}
+  .game-head .pitch{font-size:clamp(18px,2.6vw,21px); color:#e9e0cb; margin:0}
+  .game-head .sub{color:var(--muted); margin:14px 0 0}
+  .accent-ember{color:var(--ember)} .accent-mint{color:var(--mint)} .accent-pink{color:var(--pink)} .accent-sky{color:var(--sky)}
+
+  .feature{margin-top:34px; border-radius:22px; overflow:hidden; border:1px solid var(--line); position:relative; background:#0d0a16}
+  .feature img{width:100%}
+  .feature figcaption, .shot figcaption{
+    display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding:12px 18px; font-size:14px; color:var(--muted); background:var(--bg2);
+  }
+  .concept-tag{font-family:"Silkscreen",monospace; font-size:11.5px; color:var(--gold); white-space:nowrap}
+  figure{margin:0}
+
+  .shots{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:34px; align-items:start}
+  .shot{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:#0d0a16; cursor:zoom-in; padding:0; text-align:left; font:inherit; color:inherit; width:100%}
+  .shot img{width:100%; aspect-ratio:16/9; object-fit:cover}
+  .shot.wide img{aspect-ratio:auto}
+  .thumbs{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .thumb-btn{
+    border:2px solid var(--line); background:var(--panel); color:var(--muted);
+    border-radius:999px; padding:9px 16px; min-height:42px; cursor:pointer;
+    font-family:inherit; font-size:14.5px; font-weight:700;
+  }
+  .thumb-btn:hover{color:var(--ink)}
+  .thumb-btn[aria-pressed="true"]{border-color:var(--gold); color:var(--gold); background:rgba(255,201,77,.08)}
+
+  .feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px}
+  .feat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .feat h3{font-size:18px; font-weight:800; margin-bottom:7px}
+  .feat p{margin:0; color:var(--muted); font-size:15.5px}
+  .feat .num{font-family:"Silkscreen",monospace; font-size:13px; display:block; margin-bottom:10px}
+
+  .stat-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+  .stat{background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:12px 18px; min-width:130px}
+  .stat b{display:block; font-size:24px; line-height:1.1}
+  .stat span{font-size:13.5px; color:var(--faint); font-weight:600}
+
+  .wishlist-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:32px;
+    background:var(--panel); border:1px dashed rgba(255,201,77,.45); border-radius:var(--radius); padding:18px 22px}
+  .wishlist-row p{margin:0; color:var(--muted); font-size:15.5px; flex:1; min-width:220px}
+  .wishlist-row p b{color:var(--ink)}
+  .btn-steam{background:#2a475e; color:#eaf4fb; border:1px solid #4a7ba6}
+  .btn-steam:hover{background:#35607f}
+
+  /* name poll */
+  .poll{margin-top:30px; background:linear-gradient(135deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:22px; padding:26px}
+  .poll h3{font-size:22px; font-weight:800}
+  .poll p{color:var(--muted); margin:8px 0 18px; max-width:640px}
+  .poll-opts{display:flex; gap:12px; flex-wrap:wrap}
+  .poll-btn{
+    flex:1; min-width:170px; min-height:64px; cursor:pointer; text-align:left;
+    background:var(--bg2); color:var(--ink); border:2px solid var(--line); border-radius:16px;
+    padding:14px 18px; font-family:inherit; transition:border-color .15s ease, background .15s ease;
+  }
+  .poll-btn b{display:block; font-size:19px}
+  .poll-btn span{font-size:13.5px; color:var(--faint); font-weight:600}
+  .poll-btn:hover{border-color:rgba(246,239,221,.45)}
+  .poll-btn[aria-pressed="true"]{border-color:var(--pink); background:rgba(255,143,178,.1)}
+  .poll-msg{margin:16px 0 0; font-weight:700; color:var(--pink); min-height:1.5em}
+
+  /* hearthgate + about + contact */
+  .teaser{margin-top:34px; display:grid; grid-template-columns:1.5fr 1fr; gap:0; border-radius:22px; overflow:hidden; border:1px solid var(--line); background:var(--panel)}
+  .teaser .img{min-height:300px}
+  .teaser .img img{width:100%; height:100%; object-fit:cover}
+  .teaser .txt{padding:30px}
+  .teaser h3{font-size:30px; font-weight:800; margin:12px 0 10px}
+  .teaser p{color:var(--muted); margin:0 0 12px}
+  .teaser .cap{font-size:12.5px; color:var(--faint)}
+
+  .about{padding:84px 0 10px}
+  .about-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:start}
+  .about h2{font-size:clamp(30px,4.6vw,44px); font-weight:800; margin-bottom:16px}
+  .about p{color:var(--muted); margin:0 0 14px}
+  .about p b{color:var(--ink)}
+  .principles{display:grid; gap:12px}
+  .principle{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 20px}
+  .principle b{display:block; margin-bottom:3px}
+  .principle span{color:var(--muted); font-size:15px}
+
+  .contact{padding:64px 0 84px}
+  .contact-box{
+    text-align:center; border-radius:26px; padding:52px 28px;
+    background:radial-gradient(ellipse 80% 120% at 50% -20%, rgba(255,138,61,.22), transparent), var(--panel);
+    border:1px solid var(--line);
+  }
+  .contact-box h2{font-size:clamp(28px,4.6vw,42px); font-weight:800}
+  .contact-box p{color:var(--muted); max-width:560px; margin:14px auto 26px}
+  .contact-box .hero-ctas{margin-top:0}
+
+  footer{border-top:1px solid var(--line); padding:30px 0 44px; color:var(--faint); font-size:14px}
+  .foot-in{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between}
+  footer p{margin:0; max-width:640px}
+
+  /* lightbox + toast */
+  .lightbox{position:fixed; inset:0; z-index:100; background:rgba(10,7,18,.93); display:none; align-items:center; justify-content:center; padding:22px}
+  .lightbox.open{display:flex}
+  .lightbox figure{max-width:min(1100px,100%)}
+  .lightbox img{width:100%; max-height:82vh; object-fit:contain; border-radius:14px}
+  .lightbox figcaption{color:var(--muted); text-align:center; padding-top:14px; font-size:15px}
+  .lb-close{position:absolute; top:16px; right:16px; width:48px; height:48px; border-radius:50%;
+    border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:20px; cursor:pointer}
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%, 80px); z-index:110; max-width:min(520px, calc(100vw - 36px));
+    background:var(--panel2); border:1px solid rgba(255,201,77,.5); color:var(--ink);
+    border-radius:16px; padding:15px 20px; font-size:15.5px; font-weight:600; text-align:center;
+    opacity:0; transition:transform .3s ease, opacity .3s ease; pointer-events:none;
+    box-shadow:0 18px 50px rgba(0,0,0,.5);
+  }
+  .toast.show{transform:translate(-50%,0); opacity:1}
+
+  .reveal{transform:translateY(10px); transition:transform .6s ease}
+  .reveal.in{transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    .btn,.game-card,.toast{transition:none}
+  }
+
+  @media (max-width:880px){
+    .lineup-grid{grid-template-columns:1fr}
+    .feat-grid{grid-template-columns:1fr}
+    .shots{grid-template-columns:1fr}
+    .teaser{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .hero-in{padding:60px 0 44px}
+    .nav-links a{padding:8px 7px; font-size:13.5px}
+    .nav-links a[href="#hearthgate"], .nav-links a[href="#about"]{display:none}
+    .brand{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Enchanted Games home">
+      <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6z" fill="#ffc94d"/><circle cx="12" cy="11" r="2.4" fill="#ff8a3d"/></svg>
+      Enchanted Games
+    </a>
+    <div class="nav-links">
+      <a href="#slingbound">Slingbound</a>
+      <a href="#nibbling">Nibbling Season</a>
+      <a href="#bunfight">Bunfight</a>
+      <a href="#hearthgate">Hearthgate</a>
+      <a href="#about">Studio</a>
+      <a href="#beta" class="nav-cta">Beta soon</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="img/1.jpg" alt="Slingbound concept art: a hooded hero loosing a glowing ember from a great slingshot at stone sentinels in a moonlit forest" /></div>
+  <div class="wrap hero-in">
+    <span class="kicker">✦ THREE GAMES HEADING TO BETA ✦</span>
+    <h1>Small studio.<br />Big trouble in <span class="hl">the garden.</span></h1>
+    <p class="lede">We're Enchanted Games, an indie studio building compact, characterful games — a slingshot action adventure, a horde tower-defense, and a rabbit-bopping combo arena. All three are heading to Beta, with Steam pages on the way.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-ember" href="#slingbound">Meet the games ↓</a>
+      <button class="btn btn-ghost wishlist-btn" type="button">♡ Wishlist on Steam — soon</button>
+    </div>
+    <p class="hero-note">Steam pages go live as soon as our Steamworks account is approved.</p>
+  </div>
+  <p class="hero-cap">Slingbound concept art — screenshots from the other games below.</p>
+</header>
+
+<main>
+  <!-- lineup -->
+  <div class="wrap lineup">
+    <div class="lineup-grid">
+      <a class="game-card reveal" href="#slingbound">
+        <div class="thumb"><img src="img/2.jpg" alt="Slingbound concept art" /></div>
+        <div class="body">
+          <span class="badge badge-ember">FLAGSHIP · BETA SOON</span>
+          <h3>Slingbound</h3>
+          <p>Slingshot-only action adventure. One weapon, three shots, a forest full of stone sentinels.</p>
+          <span class="card-go">Explore →</span>
+        </div>
+      </a>
+      <a class="game-card reveal" href="#nibbling">
+        <div class="thumb"><img class="pixel" src="img/3.jpg" alt="Nibbling Season gameplay: a hedgerow map with dirt paths, towers and a wave counter" /></div>
+        <div class="body">
+          <span class="badge badge-mint">HORDE TD · BETA SOON</span>
+          <h3>Nibbling Season</h3>
+          <p>Hundreds of hungry nibblers, a handful of farmyard towers, and twenty waves to survive.</p>
+          <span class="card-go">Explore →</span>
+        </div>
+      </a>
+      <a class="game-card reveal" href="#bunfight">
+        <div class="thumb"><img class="pixel" src="img/4.jpg" alt="Bunfight gameplay: a burrow grid arena with a combo counter" /></div>
+        <div class="body">
+          <span class="badge badge-pink">WORKING TITLE · IN BETA</span>
+          <h3>Bunfight</h3>
+          <p>Bop the rabbits back into their burrows. Chain combos, spend your carrots, face the Warren Council.</p>
+          <span class="card-go">Explore →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- SLINGBOUND -->
+  <section class="game" id="slingbound">
+    <div class="wrap">
+      <div class="game-head reveal">
+        <span class="badge badge-ember">FLAGSHIP · BETA SOON</span>
+        <h2>Sling<span class="accent-ember">bound</span></h2>
+        <p class="pitch">No sword. No bow. Just a slingshot, a pocketful of embers, and nerve.</p>
+        <p class="sub">Our biggest game: a hand-built 2D action adventure where the slingshot is your only weapon — and every fight is about angle, timing, and what you load into the pouch. Cross the Crownwood canopy, descend into the Foundry, and find out what the Ledger Office is keeping.</p>
+      </div>
+
+      <figure class="feature reveal">
+        <img src="img/5.jpg" alt="Slingbound concept art: ember shot arcing toward a mossy stone sentinel under a full moon" />
+        <figcaption><span>The Ember Shot, mid-arc, somewhere above Crownwood.</span><span class="concept-tag">CONCEPT ART</span></figcaption>
+      </figure>
+
+      <div class="feat-grid">
+        <div class="feat reveal">
+          <span class="num accent-ember">SHOT 01</span>
+          <h3>Ember Shot</h3>
+          <p>Your first and truest shot — a burning stone that lights the dark and cracks what it hits. Learn its arc and the forest opens up.</p>
+        </div>
+        <div class="feat reveal">
+          <span class="num accent-sky">SHOT 02</span>
+          <h3>Resonance</h3>
+          <p>A ringing shot that sings through stone and mechanism alike. Some doors don't have locks. They have a pitch.</p>
+        </div>
+        <div class="feat reveal">
+          <span class="num accent-gold" style="color:var(--gold)">SHOT 03</span>
+          <h3>Counterweight</h3>
+          <p>Heavy, slow, decisive. The shot you save for the moment something very large is standing somewhere very inconvenient.</p>
+        </div>
+      </div>
+
+      <div class="wishlist-row reveal">
+        <p><b>Slingbound on Steam:</b> store page coming once our Steamworks account is approved. Beta first — wishlist buttons land here the day the page does.</p>
+        <button class="btn btn-steam wishlist-btn" type="button">♡ Wishlist — coming soon</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NIBBLING SEASON -->
+  <section class="game" id="nibbling">
+    <div class="wrap">
+      <div class="game-head reveal">
+        <span class="badge badge-mint">HORDE TOWER DEFENSE · BETA SOON</span>
+        <h2>Nibbling <span class="accent-mint">Season</span></h2>
+        <p class="pitch">They're small. They're cute. There are four hundred of them and they're all hungry.</p>
+        <p class="sub">A pixel-art horde tower-defense about defending the harvest from waves of nibblers pouring down the hedgerow lanes. Place your towers, aim them well, upgrade between waves — runs last 10–20 minutes, and the horde does not politely queue.</p>
+      </div>
+
+      <div class="shots">
+        <div class="reveal">
+          <button class="shot" type="button" data-lightbox>
+            <img class="pixel" id="nib-main" src="img/6.jpg" alt="Nibbling Season screenshot" />
+            <figcaption><span id="nib-cap">Wave 1 in 12 — pick a Thresher and mind the hedge gap.</span><span class="concept-tag">IN-GAME</span></figcaption>
+          </button>
+          <div class="thumbs" role="group" aria-label="Nibbling Season screenshots">
+            <button class="thumb-btn" type="button" aria-pressed="true" data-target="nib" data-src="img/7.jpg" data-cap="Wave 1 in 12 — pick a Thresher and mind the hedge gap.">The hedgerow</button>
+            <button class="thumb-btn" type="button" aria-pressed="false" data-target="nib" data-src="img/8.jpg" data-cap="Gust Mills and barns hold the lane against the first nibblers.">Hold the lane</button>
+            <button class="thumb-btn" type="button" aria-pressed="false" data-target="nib" data-src="img/9.jpg" data-cap="A story panel from the campaign — Crumb, Gran Teasel and friends.">Story panel</button>
+          </div>
+        </div>
+        <div class="reveal">
+          <button class="shot wide" type="button" data-lightbox>
+            <img class="pixel" src="img/10.jpg" alt="Eight panels of dense nibbler crowds in Nibbling Season, showing horde sizes" />
+            <figcaption><span>Yes, the crowds really get that dense. That's the game.</span><span class="concept-tag">IN-GAME</span></figcaption>
+          </button>
+          <div class="stat-row">
+            <div class="stat"><b>20</b><span>waves a run</span></div>
+            <div class="stat"><b>10–20<span style="font-size:15px"> min</span></b><span>per run</span></div>
+            <div class="stat"><b>100s</b><span>of nibblers on screen</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat reveal">
+          <span class="num accent-mint">THE DEFENSE</span>
+          <h3>Farmyard towers</h3>
+          <p>Gust Mills, Honey Pumps and Threshers — place them, aim them, upgrade them, and watch the lanes fill up anyway.</p>
+        </div>
+        <div class="feat reveal">
+          <span class="num accent-mint">THE CAST</span>
+          <h3>Crumb &amp; company</h3>
+          <p>Crumb, Gran Teasel, Pip and the Great Gobbler hold the farm together between waves, in story panels and portraits.</p>
+        </div>
+        <div class="feat reveal">
+          <span class="num accent-mint">THE HORDE</span>
+          <h3>Chonks &amp; Conkerbacks</h3>
+          <p>Not every nibbler is equal. Some are armored, some are enormous, and all of them are coming for the harvest.</p>
+        </div>
+      </div>
+
+      <div class="wishlist-row reveal">
+        <p><b>Nibbling Season on Steam:</b> store page coming with Steamworks approval. <span style="color:var(--faint)">(Title as it stands in the current build.)</span></p>
+        <button class="btn btn-steam wishlist-btn" type="button">♡ Wishlist — coming soon</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNFIGHT -->
+  <section class="game" id="bunfight">
+    <div class="wrap">
+      <div class="game-head reveal">
+        <span class="badge badge-pink">WORKING TITLE · IN BETA</span>
+        <h2>Bun<span class="accent-pink">fight</span> <span style="font-size:.45em; color:var(--faint); font-weight:600">(name still being shopped)</span></h2>
+        <p class="pitch">The rabbits have taken the garden. Send them home — politely, but firmly, and very, very fast.</p>
+        <p class="sub">A frantic combo arena: rabbits pop out of burrows across garden arenas, and you bop them back down before the timer runs out. Chain hits to build your multiplier, spend carrots on items between rounds, and work your way up to the Warren Council — six boss rabbits who do not go home quietly.</p>
+      </div>
+
+      <div class="shots">
+        <div class="reveal">
+          <button class="shot" type="button" data-lightbox>
+            <img class="pixel" id="bun-main" src="img/11.jpg" alt="Bunfight screenshot" />
+            <figcaption><span id="bun-cap">Combo 46, multiplier ×5.0, ten seconds left. No pressure.</span><span class="concept-tag">IN-GAME</span></figcaption>
+          </button>
+          <div class="thumbs" role="group" aria-label="Bunfight screenshots">
+            <button class="thumb-btn" type="button" aria-pressed="true" data-target="bun" data-src="img/12.jpg" data-cap="Combo 46, multiplier ×5.0, ten seconds left. No pressure.">Combo round</button>
+            <button class="thumb-btn" type="button" aria-pressed="false" data-target="bun" data-src="img/13.jpg" data-cap="Pond Garden — the ring of pads turns one step. Rabbits ride along: aim ahead.">Pond Garden</button>
+            <button class="thumb-btn" type="button" aria-pressed="false" data-target="bun" data-src="img/14.jpg" data-cap="Hedge Maze — every arena bends the rules a little differently.">Hedge Maze</button>
+            <button class="thumb-btn" type="button" aria-pressed="false" data-target="bun" data-src="img/15.jpg" data-cap="The Warren Council — send all six bosses home in time.">Warren Council</button>
+            <button class="thumb-btn" type="button" aria-pressed="false" data-target="bun" data-src="img/16.jpg" data-cap="Between rounds: spend carrots, restock, breathe.">The shop</button>
+            <button class="thumb-btn" type="button" aria-pressed="false" data-target="bun" data-src="img/17.jpg" data-cap="Run's end — score tallied, carrots counted, dignity optional.">Run end</button>
+          </div>
+        </div>
+        <div class="reveal">
+          <button class="shot" type="button" data-lightbox>
+            <img class="pixel" src="img/18.jpg" alt="Bunfight's Orchard arena screenshot" />
+            <figcaption><span>The Orchard, one of the garden arenas.</span><span class="concept-tag">IN-GAME</span></figcaption>
+          </button>
+          <div class="stat-row">
+            <div class="stat"><b>12</b><span>rabbit types</span></div>
+            <div class="stat"><b>36</b><span>items to collect</span></div>
+            <div class="stat"><b>6</b><span>Council bosses</span></div>
+            <div class="stat"><b>Daily</b><span>seeded run</span></div>
+          </div>
+          <p style="color:var(--muted); margin:18px 2px 0">Arenas so far: the Allotment, Back Garden, Glasshouse, Hedge Maze, Orchard and Pond Garden — patrolled by the likes of Admiral Reed and Baron Boxwood. Already in Beta; the name is the last thing we're arguing about.</p>
+        </div>
+      </div>
+
+      <div class="poll reveal">
+        <h3>Help us settle it: what's this game called?</h3>
+        <p>Three finalists survived our trademark screen. The build currently says <b style="color:var(--ink)">Bunfight</b> — tell us if we're right. (Your pick stays on this page; the final call is still ours, sadly for democracy.)</p>
+        <div class="poll-opts">
+          <button class="poll-btn" type="button" aria-pressed="false" data-name="Bunfight"><b>Bunfight</b><span>the current working title</span></button>
+          <button class="poll-btn" type="button" aria-pressed="false" data-name="Hare Raid"><b>Hare Raid</b><span>short, sharp, sirens optional</span></button>
+          <button class="poll-btn" type="button" aria-pressed="false" data-name="Carrotstrophe"><b>Carrotstrophe</b><span>for the drama of it all</span></button>
+        </div>
+        <p class="poll-msg" id="poll-msg" aria-live="polite"></p>
+      </div>
+
+      <div class="wishlist-row reveal">
+        <p><b>Bunfight on Steam:</b> in Beta now, store page coming with Steamworks approval — under whichever name wins.</p>
+        <button class="btn btn-steam wishlist-btn" type="button">♡ Wishlist — coming soon</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEARTHGATE -->
+  <section class="game" id="hearthgate">
+    <div class="wrap">
+      <div class="teaser reveal">
+        <div class="img"><img src="img/19.jpg" alt="Hearthgate concept art: a cozy fantasy town at dusk around a glowing portal gate" /></div>
+        <div class="txt">
+          <span class="badge badge-sky">CODENAME · IN DEVELOPMENT</span>
+          <h3>Hearth<span class="accent-sky">gate</span></h3>
+          <p>Further out on the horizon: a 3D co-op fantasy adventure built around a warm little town and the portal gate in its square. Gather at the hearth, step through together, come home with stories.</p>
+          <p>It's early — design and first scenes — but it's the shape of where the studio goes next.</p>
+          <p class="cap">Concept art, not a screenshot. The town exists in our heads and a fresh project file, for now.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <h2>A small studio with<br />a lot of irons in the fire</h2>
+        <p>Enchanted Games is an <b>independent studio</b> making compact games with outsized personality — pixel gardens, hungry hordes, and one very determined slingshot.</p>
+        <p>Three of our games are heading to <b>Beta</b>, with Steam store pages to follow as soon as our Steamworks account is approved. A fourth, Hearthgate, is just getting started. Everything you see here is from current builds, except the two pieces of concept art, which are labeled as such.</p>
+        <p>We'd rather ship small, strange, finished things than promise enormous ones. If that sounds like your kind of garden, stick around.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal"><b>🎯 One idea, fully explored</b><span>A slingshot-only adventure. A horde you can count in hundreds. Rabbits, bopped.</span></div>
+        <div class="principle reveal"><b>🌱 Character first</b><span>Gran Teasel, Baron Boxwood, the Great Gobbler — our casts get names before they get stats.</span></div>
+        <div class="principle reveal"><b>🧪 Beta means beta</b><span>Real builds, real feedback, no vaporware. Store pages and dates appear when they're true.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BETA / CONTACT -->
+  <section class="contact" id="beta">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <span class="badge badge-ember">BETA SOON · STEAM PAGES PENDING</span>
+        <h2 style="margin-top:16px">Want in on the Beta?</h2>
+        <p>Beta access and Steam wishlist links go live here as soon as our Steamworks account is approved. Press, creators, and curious gardeners: contact details land with the store pages.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-ember wishlist-btn" type="button">♡ Wishlist on Steam — soon</button>
+          <a class="btn btn-ghost" href="#top">Back to the games ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p>© 2026 Enchanted Games. Screenshots are from current development builds; Slingbound and Hearthgate artwork is concept art. Bunfight is a working title. No release dates yet — we'd rather be right than early.</p>
+    <p class="px" style="font-size:12px">✦ ENCHANTED GAMES ✦</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lb-close" type="button" id="lb-close" aria-label="Close">✕</button>
+  <figure>
+    <img id="lb-img" class="pixel" alt="" />
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  // screenshot switchers
+  document.querySelectorAll('.thumb-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-target');
+      var main = document.getElementById(key + '-main');
+      var cap = document.getElementById(key + '-cap');
+      if(!main) return;
+      main.src = btn.getAttribute('data-src');
+      if(cap) cap.textContent = btn.getAttribute('data-cap');
+      document.querySelectorAll('.thumb-btn[data-target="' + key + '"]').forEach(function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+    });
+  });
+
+  // lightbox
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  document.querySelectorAll('[data-lightbox]').forEach(function(shot){
+    shot.addEventListener('click', function(){
+      var img = shot.querySelector('img');
+      var cap = shot.querySelector('figcaption span');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent : '';
+      lb.classList.add('open');
+    });
+  });
+  function closeLb(){ lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+
+  // toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4200);
+  }
+  document.querySelectorAll('.wishlist-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      showToast('Steam pages go live as soon as our Steamworks account is approved — the wishlist buttons here will link straight to them.');
+    });
+  });
+
+  // name poll (in-page only)
+  var pollMsg = document.getElementById('poll-msg');
+  var lines = {
+    'Bunfight': 'Bunfight it is — the working title survives another day. 🐰',
+    'Hare Raid': 'Hare Raid. Short, sharp, and the sirens are implied. Noted. 🐰',
+    'Carrotstrophe': 'Carrotstrophe. A bold choice. The Council has been informed. 🥕'
+  };
+  document.querySelectorAll('.poll-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.poll-btn').forEach(function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      pollMsg.textContent = lines[btn.getAttribute('data-name')] || '';
+    });
+  });
+
+  // reveal on scroll
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
